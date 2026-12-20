@@ -56,32 +56,51 @@
             <div class="flex items-center space-x-2">
               <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">美食推薦整合器</h1>
               <span id="total-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
-                4 家精選
+                8 家精選
               </span>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">匯集 IG 與 Threads 口碑推薦 · 點擊直開 Google Maps 地標</p>
           </div>
         </div>
 
-        <!-- Search Bar -->
-        <div class="relative w-full md:w-80">
-          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          <input 
-            type="text" 
-            id="searchInput" 
-            placeholder="搜尋店名、拉麵、甜點、地址..." 
-            class="w-full pl-10 pr-9 py-2 text-sm bg-slate-100 hover:bg-slate-50 focus:bg-white border border-slate-200 focus:border-orange-500 rounded-full outline-none transition-all duration-200 shadow-inner focus:ring-2 focus:ring-orange-500/20"
-          >
-          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
+        <!-- Search Bar & Weekday Filter -->
+        <div class="flex flex-col gap-2 w-full md:w-auto md:items-end">
+          <div class="relative w-full md:w-80">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="搜尋店名、拉麵、甜點、地址..." 
+              class="w-full pl-10 pr-9 py-2 text-sm bg-slate-100 hover:bg-slate-50 focus:bg-white border border-slate-200 focus:border-orange-500 rounded-full outline-none transition-all duration-200 shadow-inner focus:ring-2 focus:ring-orange-500/20"
+            >
+            <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Weekday Open Filter Bar -->
+          <div class="flex items-center flex-wrap gap-1" id="weekdayFilterBar" aria-label="依營業星期篩選">
+            <!-- JS 會動態注入全選與週一至週日營業日方塊 -->
+          </div>
         </div>
 
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div class="mt-4 pt-3 border-t border-slate-100 flex items-center space-x-2 overflow-x-auto custom-scrollbar pb-1.5" id="filterTabsContainer">
-        <!-- JS 會動態注入地區過濾按鈕 -->
+      <!-- Two-Tier Region Filter Tabs -->
+      <div id="regionFilterSection" class="mt-4 pt-3 border-t border-slate-100">
+        <!-- Tier 1: Cities -->
+        <div class="flex items-center space-x-2 overflow-x-auto custom-scrollbar pb-1.5" id="cityFilterTabs">
+          <!-- JS 會動態注入縣市過濾按鈕 -->
+        </div>
+        <!-- Tier 2: Districts (Shown after selecting a city) -->
+        <div id="districtFilterWrapper" class="hidden mt-2 pt-2 border-t border-dashed border-slate-200/80 flex items-center space-x-2 overflow-x-auto custom-scrollbar pb-1">
+          <span class="text-[11px] font-semibold text-slate-400 whitespace-nowrap shrink-0 flex items-center">
+            <i data-lucide="corner-down-right" class="w-3 h-3 mr-1"></i>區域：
+          </span>
+          <div class="flex items-center space-x-1.5" id="districtFilterTabs">
+            <!-- JS 會動態注入所選縣市的行政區按鈕 -->
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -92,7 +111,7 @@
     <!-- Status / Info Bar -->
     <div class="flex items-center justify-between mb-6 text-sm text-slate-500">
       <div id="filterResultText">顯示全部餐廳</div>
-      <div class="text-xs text-slate-400">最後更新：2026-11-16 23:12</div>
+      <div class="text-xs text-slate-400">最後更新：2026-12-21 01:17</div>
     </div>
 
     <!-- Empty State (No Data In Database) -->
@@ -137,11 +156,95 @@
   <script id="restaurants-data" type="application/json">
 [
   {
+    "id": "rest_20261221_011703",
+    "name": "一個一個奶",
+    "city": "台南市",
+    "district": "永康區",
+    "address": "台南市永康區中華二路76號",
+    "opening_hours": "週四、五 14:30-20:30；週日 16:30-21:00（週一、二、三、六公休）",
+    "recommended_dishes": [
+      "碰糖拿鐵鮮奶麻糬"
+    ],
+    "price_range": "未註明（依現場菜單為準）",
+    "post_url": "https://www.threads.com/share/GHzovuRVK",
+    "source_platform": "threads",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E5%80%8B%E4%B8%80%E5%80%8B%E5%A5%B6%20%E5%8F%B0%E5%8D%97%E5%B8%82%E6%B0%B8%E5%BA%B7%E5%8D%80%E4%B8%AD%E8%8F%AF%E4%BA%8C%E8%B7%AF76%E8%99%9F",
+    "raw_content": "被燒到的碰糖拿鐵鮮奶麻糬.ᐟ.ᐟ.ᐟ果然超級好吃的吶嗚嗚嗚(っ˘ڡ˘ς) \n店家：一個一個奶\n（臺南市永康區中興里中華二路76號）\n吃完超級飽!!!!老闆娘超好吃到一半還會問要不要加煉乳嗚嗚嗚",
+    "notes": "份量十足吃完超飽，老闆娘親切還會主動問要不要加煉乳。（營業時間與公休日由公開資訊補全，實際請以店家社群公告為準）",
+    "created_at": "2026-12-21T01:17:03+08:00"
+  },
+  {
+    "id": "rest_20261221_011702",
+    "name": "麻鹿 maru 日式洋風餐食館",
+    "city": "高雄市",
+    "district": "左營區",
+    "address": "高雄市左營區新莊一路195號",
+    "opening_hours": "09:00-17:00（無固定公休，店休見社群公告）",
+    "recommended_dishes": [
+      "炙烤明太子鮭魚飯糰 ($330)",
+      "法式黑松露野菇烘蛋 ($325)",
+      "壽喜風起司牛五花飯 ($360)",
+      "鹽味烤鮭魚飯糰 ($310)"
+    ],
+    "price_range": "NT$ 310 - 360",
+    "post_url": "https://www.instagram.com/reel/DTfi_qBEsN2/",
+    "source_platform": "instagram",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BB%E9%B9%BFmaru%20%E9%AB%98%E9%9B%84%E5%B8%82%E5%B7%A6%E7%87%9F%E5%8D%80%E6%96%B0%E8%8E%8A%E4%B8%80%E8%B7%AF195%E8%99%9F",
+    "raw_content": "高雄 左營\n🚩 麻鹿maru 日式洋風餐食館\n一間位於巨蛋附近的日式早午餐～裝潢很可愛有日式風格，在二樓也能夠透過窗戶悠閒享受早晨的風景，店前有機車格方便停車。\n👉炙烤明太子鮭魚飯糰\n明太子醬給的很大方，飯糰緊實、溫度剛好，還有海苔做搭配。附的馬鈴薯是原型的、帶點清甜，味噌湯夠濃，還有唐揚雞作為配菜！\n👉法式黑松露野菇烘蛋\n烘蛋的部分內部夠濕潤、松露味濃，附的沙拉菜葉也是新鮮的，薯塊的調味很讚。\n🍽炙烤明太子鮭魚飯糰（附和風沙拉、唐揚雞肉、烤馬鈴薯、玉子燒、味噌湯）$330\n🍽法式黑松露野菇烘蛋（附和風沙拉、穀物優格、軟法麵包、季節水果）$325\n🍽壽喜風起司牛五花飯$360\n🍽鹽味烤鮭魚飯糰$310\n總體評分：7.8/10\n📍 高雄市左營區新莊一路195號\n⏱9:00-17:00\n☎️07 3106065",
+    "notes": "巨蛋附近人氣日式早午餐，二樓窗景悠閒舒適、店前有機車格方便停車；電話 07-3106065。",
+    "created_at": "2026-12-21T01:17:02+08:00"
+  },
+  {
+    "id": "rest_20261221_011701",
+    "name": "泉捌月 (金木犀專売)",
+    "city": "高雄市",
+    "district": "前鎮區",
+    "address": "高雄市前鎮區鎮賢街1號",
+    "opening_hours": "12:00-21:00（不定休，冬季可能休業，見粉專公告）",
+    "recommended_dishes": [
+      "桂花粉粿 ($40)",
+      "桂花糖蜜四寶冰 ($70)",
+      "桂花糖蜜清冰 ($50)",
+      "桂花奶酪 ($50)",
+      "桂花檸檬愛玉冰 ($65)",
+      "炒糖西米露 ($55)"
+    ],
+    "price_range": "NT$ 35 - 70",
+    "post_url": "https://www.threads.com/share/HBC6RjPzs",
+    "source_platform": "threads",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%B3%89%E6%8D%8C%E6%9C%88%20%E9%AB%98%E9%9B%84%E5%B8%82%E5%89%8D%E9%8E%AE%E5%8D%80%E9%8E%AE%E8%B3%A2%E8%A1%971%E8%99%9F",
+    "raw_content": "來第三次終於吃到粉粿\n跟其他間口感不同 更Q彈～\n桂花蜜不死甜\n吃完口中留有清香桂花味道 \n餐廳名稱：泉捌月 高雄前鎮",
+    "notes": "限量手作桂花粉粿口感特別Q彈，桂花蜜清香不死甜；不定休且冬季常休業，出發前建議先看粉專。（品項價目自菜單照片辨識，地址與營業時間由公開資訊補全）",
+    "created_at": "2026-12-21T01:17:01+08:00"
+  },
+  {
+    "id": "rest_20261221_001200",
+    "name": "手作甘蔗焦糖紅茶",
+    "city": "台南市",
+    "district": "中西區",
+    "address": "台南市中西區府前路一段349號（金復興製麵廠門前）",
+    "opening_hours": "11:00-17:30 售完為止（僅營業週五、週六；週日至週四公休）",
+    "recommended_dishes": [
+      "焦糖紅茶 ($20)",
+      "無糖仙楂果茶 ($25-$50)",
+      "無糖烏龍茶 ($30-$40)",
+      "大杯鮮奶茶 ($40)"
+    ],
+    "price_range": "NT$ 20 - 50",
+    "post_url": "https://www.threads.com/share/EGu7rAIbf",
+    "source_platform": "threads",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E4%BD%9C%E7%94%98%E8%94%97%E7%84%A6%E7%B3%96%E7%B4%85%E8%8C%B6%20%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E5%BA%9C%E5%89%8D%E8%B7%AF%E4%B8%80%E6%AE%B5349%E8%99%9F",
+    "raw_content": "府前路這間焦糖紅茶真的很厲害\n喝了第一口，超驚豔\n焦糖香是滿出來的，順口不澀\n終於知道為什麼這麼多人來排隊....\n老闆說他要煮焦糖兩天才能撐一週的量\n完全純手工職人味\n話說這價位也太佛心了",
+    "notes": "府前路百年製麵廠門前隱藏版手工飲品，老闆熬煮兩天焦糖才夠賣一週，焦糖香濃順口不澀、價位超佛心。（店名與價目自地圖截圖辨識，地址與營業日由公開地圖資訊補全）",
+    "created_at": "2026-12-21T00:12:00+08:00"
+  },
+  {
     "id": "rest_20261116_231200",
     "name": "厥楓流",
     "city": "高雄市",
     "district": "鹽埕區",
     "address": "高雄市鹽埕區五福四路260巷18號",
+    "opening_hours": "17:00-01:00（週一公休，其餘公休見社群）",
     "recommended_dishes": [
       "厥楓流家系拉麵 ($270)",
       "清湯蝦滑拉麵 ($300)",
@@ -150,17 +253,18 @@
     "price_range": "NT$ 80 - 300",
     "post_url": "https://www.instagram.com/reel/Dd3msi4zpv5/",
     "source_platform": "instagram",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%8E%A5%E6%A5%93%E6%B5%81+%E9%AB%98%E9%9B%84%E5%8F%B0%E9%B9%BD%E5%9F%95%E5%8D%80%E4%BA%94%E7%A6%8F%E5%9B%9B%E8%B7%AF260%E5%B7%B718%E8%99%9F",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%8E%A5%E6%A5%93%E6%B5%81%20%E9%AB%98%E9%9B%84%E5%B8%82%E9%B9%BD%E5%9F%95%E5%8D%80%E4%BA%94%E7%A6%8F%E5%9B%9B%E8%B7%AF260%E5%B7%B718%E8%99%9F",
     "raw_content": "「高雄美食—鹽埕區」鹽埕新樂街藏著一間很厲害的家系拉麵營業到凌晨一點，看過很多人來吃今天也來試試🍜招牌是「厥楓流家系拉麵」，屬於濃厚系，但他們家的湯是可以喝的！裡面有三塊叉燒，整體比較重口味但不膩，想吃更重口味還可以再加濃厚🦐另外還有一碗「清湯蝦滑拉麵」，屬於比較清爽類型，湯有濃濃的蝦味，除了蝦滑還有滿滿的小干貝，喜歡吃海鮮吃蝦的很推🍚拉麵我通常會點個叉燒飯，叉燒經過炙燒之後香氣更明顯，可以兩人分食一碗剛剛好🥬順帶一提他們拉麵是用菠菜不是豆芽，這點我很愛😆😆座位數不多，店家是一人座位店內裝潢充滿動漫（巨人、鬼滅、寶可夢）整體個人很喜歡會回訪，推薦給愛吃拉麵的你💯🟣厥楓流家系拉麵 中盛 $270🟣清湯蝦滑拉麵 $300🟣炙燒叉燒飯 $80—————————————🟪餐廳名稱：厥楓流🟪餐廳地址：高雄市鹽埕區五福四路260巷18號🟪營業時間：17:00-01:00（週一公休，其餘公休時間請至店家社群）",
-    "notes": "鹽埕巷弄深夜濃厚家系拉麵，營業至凌晨一點。一人座配置，店內有滿滿動漫收藏裝潢；週一公休。",
+    "notes": "鹽埕巷弄深夜濃厚家系拉麵，一人座配置，店內有滿滿動漫收藏裝潢。",
     "created_at": "2026-11-16T23:12:00+08:00"
   },
   {
     "id": "rest_20261116_230500",
     "name": "沺欣商行",
     "city": "台南市",
-    "district": "其他",
-    "address": "台南市（貼文未提供詳細門牌，建議搜尋店名導航）",
+    "district": "中西區",
+    "address": "台南市中西區尊王路127號1樓",
+    "opening_hours": "約 11:00-19:30（老闆公告：週一、二、四、五營業；週三六日備料公休）",
     "recommended_dishes": [
       "酸白菜豬肉水餃",
       "蛋花湯"
@@ -168,9 +272,9 @@
     "price_range": "未註明（依現場菜單為準）",
     "post_url": "https://www.threads.com/share/FDnih87eV",
     "source_platform": "threads",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%8C%E6%AC%A3%E5%95%86%E8%A1%8C+%E5%8F%B0%E5%8D%97",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%BA%E6%AC%A3%E5%95%86%E8%A1%8C%20%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E5%B0%8A%E7%8E%8B%E8%B7%AF127%E8%99%9F",
     "raw_content": "台南最好吃水餃之一 🥟酸白菜豬肉水餃\n蛋花湯必點💯\n#台南人口袋名單 #沺欣商行\n代老闆發言：\n客人們不好意思，承蒙大家的厚愛，這兩天營業下來真的水餃都賣光一顆不剩了！由於店內只有兩人作業，體力上力有未逮，為維持好的服務品質與食材水準，需要多花點時間備料。\n本店於本週起調整營業時間為只營業週一、週二、週四、週五等四天\n週三、週六、週日為備料休息日\n如有不便，敬請見諒，後續也請持續關注本粉絲頁，有新的消息會再通知大家唷！再次感謝大家的支持🙏🏻",
-    "notes": "台南老饕口袋名單，主打酸白菜豬肉水餃與爆量蛋花湯。調整營業時間：僅營業週一、二、四、五（週三及週末六日備料休息），每日手工限量售完為止。",
+    "notes": "台南老饕口袋名單，主打酸白菜豬肉水餃與爆量蛋花湯，每日手工限量售完為止。（地址與平時時段已由公開地圖資訊自動補全）",
     "created_at": "2026-11-16T23:05:00+08:00"
   },
   {
@@ -179,6 +283,7 @@
     "city": "台南市",
     "district": "永康區",
     "address": "台南市永康區勝利街221號1樓",
+    "opening_hours": "09:30-17:00",
     "recommended_dishes": [
       "香蕉巧克力香酥可頌 ($120)",
       "慢食。提拉米蘇 ($250)",
@@ -189,9 +294,9 @@
     "price_range": "NT$ 120 - 250",
     "post_url": "https://www.instagram.com/reel/DX1lQkKzrdX/",
     "source_platform": "instagram",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%9F%94%E5%85%89%E8%88%87%E8%B2%93+%E5%8F%B0%E5%8D%97%E5%B8%82%E6%B0%B8%E5%BA%B7%E5%8D%80%E5%8B%9D%E5%88%A9%E8%A1%97221%E8%99%9F",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%9F%94%E5%85%89%E8%88%87%E8%B2%93%20%E5%8F%B0%E5%8D%97%E5%B8%82%E6%B0%B8%E5%BA%B7%E5%8D%80%E5%8B%9D%E5%88%A9%E8%A1%97221%E8%99%9F",
     "raw_content": "[台南美食] 藏在老宅內的光影貓咪咖啡廳[柔光與貓] [@lumidemaison_cafe](https://www.instagram.com/lumidemaison_cafe/)藏在巷弄的一處老宅裡面是很有質感的貓咖啡廳貓咪跟用餐空間是分開的不用擔心貓毛會掉落食物摸完貓咪也有清潔空間非常貼心香蕉巧克力可頌 $120布蕾古早味蛋糕 $120慢食。提拉米蘇 $250抹茶鮮奶 $140鴛鴦拿鐵 $140拿鐵 $120｜香蕉巧克力香酥可頌｜喜歡！使用KitKat 的巧克力搭配新鮮香蕉酥脆蓬鬆的可頌會是大小孩都愛的一款｜提拉米蘇｜冰冰吃會是冰淇淋的口感咖啡香氣非常濃郁搭配奶香慕斯｜抹茶鮮奶｜還可以自己淋抹茶的量苦甜帶濃郁的鮮奶香氣很喜歡｜拿鐵｜用台南st1的咖啡豆順口是奶香濃郁的咖啡｜集點小活動｜會員集點單筆消費每200元，可集1點集10點可換限量小禮或折抵100元飲品喔！他們二樓還有貓咪專屬的旅館有興趣的可以詢問店家喔！————————————————————🔔店家資訊南市動展業字第0018號🏠 臺南市永康區勝利街221號1樓⏰ 9:30-17:00",
-    "notes": "巷弄老宅改建的質感貓咪咖啡廳，貓咪互動區與用餐空間分開不怕貓毛；二樓設有貓咪旅館。營業時間 09:30-17:00。",
+    "notes": "巷弄老宅改建的質感貓咪咖啡廳，貓咪互動區與用餐空間分開不怕貓毛；二樓設有貓咪旅館。",
     "created_at": "2026-11-16T22:53:00+08:00"
   },
   {
@@ -200,6 +305,7 @@
     "city": "台南市",
     "district": "中西區",
     "address": "台南市中西區北門路一段141巷2號",
+    "opening_hours": "17:30-21:30（週一、二公休）",
     "recommended_dishes": [
       "牛豬混合漢堡排（蘿蔔泥柚子醋）",
       "蔥鹽雞腿排",
@@ -208,9 +314,9 @@
     "price_range": "未註明（依現場菜單為準）",
     "post_url": "https://www.instagram.com/reel/Detw8x5vQVF/",
     "source_platform": "instagram",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E6%B4%8B%E4%BA%AD%E7%9C%9F%E5%A4%8F+%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E5%8C%97%E9%96%80%E8%B7%AF%E4%B8%80%E6%AE%B5141%E5%B7%B72%E8%99%9F",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E6%B4%8B%E4%BA%AD%E7%9C%9F%E5%A4%8F%20%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E5%8C%97%E9%96%80%E8%B7%AF%E4%B8%80%E6%AE%B5141%E5%B7%B72%E8%99%9F",
     "raw_content": "台南火車站附近巷子內藏一家日本老闆開的隱藏版漢堡排店！（和洋亭真夏）非常好吃很厲害一定要訂位❤️他們家漢堡排是牛豬混合厚實juicy牛肉味很重 友人超愛口味選擇蘿蔔泥柚子醋 非常清爽雞腿排點蔥鹽醬 很下飯雞腿排煎的很酥脆超喜歡💕小菜可以自己選兩份 整體下來很有飽足感會想再回訪的小店 推薦給愛吃漢堡排的人⚠️吃全豬肉漢堡排的人要提前一天20:00前預約預約後不准取消或變更[#台南][#台南餐廳][#中西區美食][#和洋亭真夏]地址：台南市中西區城隍里北門路一段141巷2號營業：17:30-21:30（週一二公休）",
-    "notes": "日本老闆開的厚汁漢堡排，建議務必訂位；全豬漢堡排需前一天20:00前預約。營業時間 17:30-21:30（週一二公休）。",
+    "notes": "日本老闆開的厚汁漢堡排，建議務必訂位；全豬漢堡排需前一天 20:00 前預約。",
     "created_at": "2026-11-16T22:44:00+08:00"
   }
 ]
@@ -226,102 +332,284 @@
       console.error("Failed to parse restaurants data:", e);
     }
 
-    let currentRegion = 'all';
+    let currentCity = 'all';
+    let currentDistrict = 'all';
+    let selectedDay = 'all'; // 'all' (預設全選) 或 1~6, 0 (週一~週日)
     let searchQuery = '';
 
-    // 初始化地區篩選標籤
-    function initFilterTabs() {
-      const container = document.getElementById('filterTabsContainer');
+    const WEEKDAYS = [
+      { key: 1, short: '一', full: '週一' },
+      { key: 2, short: '二', full: '週二' },
+      { key: 3, short: '三', full: '週三' },
+      { key: 4, short: '四', full: '週四' },
+      { key: 5, short: '五', full: '週五' },
+      { key: 6, short: '六', full: '週六' },
+      { key: 0, short: '日', full: '週日' }
+    ];
+
+    const DAY_CHAR_TO_NUM = {
+      '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '日': 0, '天': 0
+    };
+    const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+    function extractDaysFromFragment(fragment) {
+      const result = new Set();
+      if (!fragment) return result;
+      const cleaned = fragment.replace(/每?[週周]|星期|禮拜/g, '');
+
+      // 展開範圍寫法，例如「一至三」、「五~日」
+      const rangeRegex = /([一二三四五六日天])\s*[至到~～\-－]\s*([一二三四五六日天])/g;
+      let match;
+      while ((match = rangeRegex.exec(cleaned)) !== null) {
+        const startIdx = DAY_ORDER.indexOf(DAY_CHAR_TO_NUM[match[1]]);
+        const endIdx = DAY_ORDER.indexOf(DAY_CHAR_TO_NUM[match[2]]);
+        if (startIdx !== -1 && endIdx !== -1) {
+          let i = startIdx;
+          while (true) {
+            result.add(DAY_ORDER[i]);
+            if (i === endIdx) break;
+            i = (i + 1) % 7;
+          }
+        }
+      }
+
+      for (const ch of cleaned) {
+        if (DAY_CHAR_TO_NUM[ch] !== undefined) {
+          result.add(DAY_CHAR_TO_NUM[ch]);
+        }
+      }
+      return result;
+    }
+
+    // 根據 opening_hours 解析該餐廳「有明確註明公休」的星期集合
+    function getClosedDays(item) {
+      if (Array.isArray(item.closed_days)) {
+        return new Set(item.closed_days);
+      }
+
+      const text = (item.opening_hours || '').trim();
+      const closed = new Set();
+      if (!text) return closed;
+
+      const normalized = text.replace(/全年無休|無公休|天天營業|每日營業/g, '');
+
+      // 1. 抓取明確寫「...公休 / 休息 / 休假 / 店休 / 不營業 / 休」的星期片段
+      const closedPattern = /(?:每?[週周]|星期|禮拜)?[一二三四五六日天](?:[、,，/＆&與和及至到~～\-－\s]*(?:每?[週周]|星期|禮拜)?[一二三四五六日天])*\s*(?:固定|備料|定期|例行|店)?(?:公休|休息|休假|店休|不營業|休)/g;
+      let m;
+      while ((m = closedPattern.exec(normalized)) !== null) {
+        extractDaysFromFragment(m[0]).forEach(d => closed.add(d));
+      }
+
+      // 2. 若未明寫公休，但寫了「僅/只營業 週X...」或「週X至週Y營業」，反向推導未營業日為公休
+      if (closed.size === 0) {
+        const onlyOpenPattern = /(?:僅|只)(?:營業)?\s*((?:每?[週周]|星期|禮拜)?[一二三四五六日天](?:[、,，/＆&與和及至到~～\-－\s]*(?:每?[週周]|星期|禮拜)?[一二三四五六日天])*)/;
+        const openRangePattern = /((?:每?[週周]|星期|禮拜)?[一二三四五六日天]\s*[至到~～\-－]\s*(?:每?[週周]|星期|禮拜)?[一二三四五六日天])\s*營業/;
+        const onlyMatch = normalized.match(onlyOpenPattern) || normalized.match(openRangePattern);
+        if (onlyMatch) {
+          const openDays = extractDaysFromFragment(onlyMatch[1]);
+          if (openDays.size > 0 && openDays.size < 7) {
+            DAY_ORDER.forEach(d => {
+              if (!openDays.has(d)) closed.add(d);
+            });
+          }
+        }
+      }
+
+      return closed;
+    }
+
+    // 初始化星期營業日點選方塊欄（預設全選，點選特定星期僅顯示該天有營業的餐廳）
+    function initWeekdayFilter() {
+      const container = document.getElementById('weekdayFilterBar');
+      if (!container) return;
       container.innerHTML = '';
 
-      if (allRestaurants.length === 0) {
-        container.parentElement.classList.add('hidden');
-        return;
-      }
-      container.parentElement.classList.remove('hidden');
+      const label = document.createElement('span');
+      label.className = 'text-[11px] font-semibold text-slate-400 flex items-center mr-1';
+      label.innerHTML = '<i data-lucide="calendar-days" class="w-3.5 h-3.5 mr-1"></i>營業日：';
+      container.appendChild(label);
 
-      // 產生 "全部" 標籤
-      const allBtn = createFilterTabButton('all', `全部 (${allRestaurants.length})`, currentRegion === 'all');
+      // 「全選」方塊按鈕
+      const allBtn = document.createElement('button');
+      const isAll = selectedDay === 'all';
+      allBtn.type = 'button';
+      allBtn.className = `px-2 py-1 rounded-md text-[11px] font-semibold transition-all duration-150 border ${
+        isAll
+          ? 'bg-orange-600 text-white border-orange-600 shadow-sm'
+          : 'bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200'
+      }`;
+      allBtn.textContent = '全選';
+      allBtn.title = '顯示所有營業日（不限星期）';
+      allBtn.onclick = () => {
+        selectedDay = 'all';
+        initWeekdayFilter();
+        renderCards();
+      };
       container.appendChild(allBtn);
 
-      // 統計各大縣市與具體區域
-      // 1. 縣市級 (如: 台南市, 高雄市)
-      const cityCounts = {};
-      // 2. 區域級 (如: 高雄市 · 鹽埕區)
-      const districtCounts = {};
-
-      allRestaurants.forEach(item => {
-        const city = item.city || '其他';
-        cityCounts[city] = (cityCounts[city] || 0) + 1;
-
-        if (item.district && item.district !== '其他') {
-          const distKey = `${city} · ${item.district}`;
-          districtCounts[distKey] = (districtCounts[distKey] || 0) + 1;
-        }
-      });
-
-      // 先輸出縣市 Pills（若有多個縣市）
-      const cities = Object.keys(cityCounts).sort((a, b) => cityCounts[b] - cityCounts[a]);
-      
-      // 依序輸出縣市與其所屬行政區
-      cities.forEach(city => {
-        if (city !== '其他') {
-          // 縣市大標籤（選該縣市全部）
-          const cityBtn = createFilterTabButton(
-            `city:${city}`, 
-            `📍 ${city} (${cityCounts[city]})`, 
-            currentRegion === `city:${city}`
-          );
-          container.appendChild(cityBtn);
-        }
-      });
-
-      // 再輸出具體行政區標籤
-      Object.keys(districtCounts).forEach(dist => {
-        const distBtn = createFilterTabButton(
-          `dist:${dist}`, 
-          `${dist} (${districtCounts[dist]})`, 
-          currentRegion === `dist:${dist}`
-        );
-        container.appendChild(distBtn);
+      // 週一～週日 點選方塊
+      WEEKDAYS.forEach(day => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelectedSingle = selectedDay === day.key;
+        btn.className = `w-7 h-7 rounded-md text-xs transition-all duration-150 flex items-center justify-center border ${
+          isSelectedSingle
+            ? 'bg-orange-600 text-white border-orange-600 font-bold shadow-sm ring-2 ring-orange-500/25'
+            : isAll
+            ? 'bg-orange-50/80 hover:bg-orange-100 text-orange-700 border-orange-200 font-medium'
+            : 'bg-white hover:bg-slate-100 text-slate-500 border-slate-200 font-medium'
+        }`;
+        btn.textContent = day.short;
+        btn.title = isSelectedSingle
+          ? `目前僅顯示${day.full}有營業（再點一次恢復全選）`
+          : `只顯示${day.full}有營業的餐廳（排除${day.full}公休）`;
+        btn.onclick = () => {
+          selectedDay = (selectedDay === day.key) ? 'all' : day.key;
+          initWeekdayFilter();
+          renderCards();
+        };
+        container.appendChild(btn);
       });
     }
 
-    function createFilterTabButton(regionKey, label, isActive) {
+    // 判斷該餐廳在指定星期是否有營業（排除有明確寫該星期公休的餐廳）
+    function matchesWeekday(item) {
+      if (selectedDay === 'all') return true;
+      const closedDays = getClosedDays(item);
+      return !closedDays.has(selectedDay);
+    }
+
+    // 初始化兩段式地區篩選標籤（第一層：縣市；第二層：該縣市行政區）
+    function initFilterTabs() {
+      const section = document.getElementById('regionFilterSection');
+      const cityContainer = document.getElementById('cityFilterTabs');
+      const districtWrapper = document.getElementById('districtFilterWrapper');
+      const districtContainer = document.getElementById('districtFilterTabs');
+
+      cityContainer.innerHTML = '';
+      districtContainer.innerHTML = '';
+
+      if (allRestaurants.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+
+      // 統計各縣市與其底下的行政區數量
+      const cityCounts = {};
+      const cityDistrictMap = {};
+
+      allRestaurants.forEach(item => {
+        const city = (item.city && item.city.trim()) ? item.city.trim() : '其他';
+        const district = (item.district && item.district.trim()) ? item.district.trim() : '其他';
+
+        cityCounts[city] = (cityCounts[city] || 0) + 1;
+        if (!cityDistrictMap[city]) {
+          cityDistrictMap[city] = {};
+        }
+        cityDistrictMap[city][district] = (cityDistrictMap[city][district] || 0) + 1;
+      });
+
+      // 第一段：產生「全部」標籤
+      const allBtn = createCityTabButton('all', `全部 (${allRestaurants.length})`, currentCity === 'all');
+      cityContainer.appendChild(allBtn);
+
+      // 第一段：依餐廳數量排序產生縣市標籤（「其他」固定排最後）
+      const cities = Object.keys(cityCounts).sort((a, b) => {
+        if (a === '其他') return 1;
+        if (b === '其他') return -1;
+        return cityCounts[b] - cityCounts[a];
+      });
+
+      cities.forEach(city => {
+        const label = city === '其他'
+          ? `📍 其他地區 (${cityCounts[city]})`
+          : `📍 ${city} (${cityCounts[city]})`;
+        const cityBtn = createCityTabButton(city, label, currentCity === city);
+        cityContainer.appendChild(cityBtn);
+      });
+
+      // 第二段：點選具體縣市後，展開該縣市的行政區選項
+      if (currentCity !== 'all' && cityDistrictMap[currentCity]) {
+        const distCounts = cityDistrictMap[currentCity];
+        const districts = Object.keys(distCounts).sort((a, b) => {
+          if (a === '其他') return 1;
+          if (b === '其他') return -1;
+          return distCounts[b] - distCounts[a];
+        });
+
+        // 只有在有具體行政區（不只有單一「其他」）時顯示第二層
+        const hasNamedDistrict = districts.some(d => d !== '其他');
+        if (hasNamedDistrict) {
+          districtWrapper.classList.remove('hidden');
+
+          // 該縣市「全區」按鈕
+          const allDistBtn = createDistrictTabButton(
+            'all',
+            `全區 (${cityCounts[currentCity]})`,
+            currentDistrict === 'all'
+          );
+          districtContainer.appendChild(allDistBtn);
+
+          districts.forEach(dist => {
+            const distLabel = dist === '其他' ? `其他 (${distCounts[dist]})` : `${dist} (${distCounts[dist]})`;
+            const distBtn = createDistrictTabButton(dist, distLabel, currentDistrict === dist);
+            districtContainer.appendChild(distBtn);
+          });
+        } else {
+          districtWrapper.classList.add('hidden');
+        }
+      } else {
+        districtWrapper.classList.add('hidden');
+      }
+    }
+
+    function createCityTabButton(cityKey, label, isActive) {
       const btn = document.createElement('button');
-      btn.className = `filter-tab px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-150 flex items-center space-x-1.5 ${
+      btn.className = `filter-tab px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition-all duration-150 flex items-center space-x-1.5 ${
         isActive 
           ? 'bg-orange-600 text-white shadow-sm shadow-orange-600/30 font-semibold ring-2 ring-orange-500/30' 
-          : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+          : 'bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium'
       }`;
       btn.textContent = label;
-      btn.dataset.region = regionKey;
+      btn.dataset.city = cityKey;
       btn.onclick = () => {
-        currentRegion = regionKey;
+        if (currentCity !== cityKey) {
+          currentCity = cityKey;
+          currentDistrict = 'all'; // 切換縣市時重設為該縣市全區
+        }
         initFilterTabs();
         renderCards();
       };
       return btn;
     }
 
-    // 判斷該項目是否符合地區
-    function matchesRegion(item, region) {
-      if (region === 'all') return true;
-      
-      // 點選「縣市大標籤」：例如 city:台南市
-      if (region.startsWith('city:')) {
-        const targetCity = region.replace('city:', '');
-        return item.city === targetCity;
-      }
-      
-      // 點選「具體行政區」：例如 dist:高雄市 · 鹽埕區
-      if (region.startsWith('dist:')) {
-        const targetDist = region.replace('dist:', '');
-        const currentDistKey = `${item.city} · ${item.district}`;
-        return currentDistKey === targetDist;
-      }
+    function createDistrictTabButton(districtKey, label, isActive) {
+      const btn = document.createElement('button');
+      btn.className = `district-tab px-3 py-1 rounded-full text-xs whitespace-nowrap transition-all duration-150 ${
+        isActive
+          ? 'bg-orange-100 text-orange-800 border border-orange-300 font-semibold shadow-sm'
+          : 'bg-white hover:bg-orange-50/70 text-slate-600 border border-slate-200 font-medium'
+      }`;
+      btn.textContent = label;
+      btn.dataset.district = districtKey;
+      btn.onclick = () => {
+        currentDistrict = districtKey;
+        initFilterTabs();
+        renderCards();
+      };
+      return btn;
+    }
 
-      return true;
+    // 判斷該項目是否符合目前所選縣市與行政區
+    function matchesRegion(item) {
+      if (currentCity === 'all') return true;
+      const itemCity = (item.city && item.city.trim()) ? item.city.trim() : '其他';
+      if (itemCity !== currentCity) return false;
+
+      if (currentDistrict === 'all') return true;
+      const itemDistrict = (item.district && item.district.trim()) ? item.district.trim() : '其他';
+      return itemDistrict === currentDistrict;
     }
 
     // 判斷該項目是否符合搜尋字詞
@@ -330,11 +618,12 @@
       const q = query.toLowerCase();
       const inName = (item.name || '').toLowerCase().includes(q);
       const inAddress = (item.address || '').toLowerCase().includes(q);
+      const inHours = (item.opening_hours || '').toLowerCase().includes(q);
       const inCity = (item.city || '').toLowerCase().includes(q);
       const inDistrict = (item.district || '').toLowerCase().includes(q);
       const inDishes = Array.isArray(item.recommended_dishes) && item.recommended_dishes.some(d => d.toLowerCase().includes(q));
       const inNotes = (item.notes || '').toLowerCase().includes(q);
-      return inName || inAddress || inCity || inDistrict || inDishes || inNotes;
+      return inName || inAddress || inHours || inCity || inDistrict || inDishes || inNotes;
     }
 
     // 渲染卡片
@@ -344,7 +633,7 @@
       const emptyInitialState = document.getElementById('emptyInitialState');
       const resultText = document.getElementById('filterResultText');
       const countBadge = document.getElementById('total-count-badge');
-      
+
       if (countBadge) {
         countBadge.textContent = `${allRestaurants.length} 家精選`;
       }
@@ -360,19 +649,29 @@
       }
 
       const filtered = allRestaurants.filter(item => 
-        matchesRegion(item, currentRegion) && matchesSearch(item, searchQuery)
+        matchesRegion(item) && matchesWeekday(item) && matchesSearch(item, searchQuery)
       );
 
       // 更新統計文字
-      if (currentRegion === 'all' && !searchQuery) {
+      if (currentCity === 'all' && selectedDay === 'all' && !searchQuery) {
         resultText.textContent = `共 ${filtered.length} 家推薦美食`;
       } else {
-        resultText.textContent = `符合條件：${filtered.length} 家`;
+        const parts = [];
+        if (currentCity !== 'all') {
+          parts.push(currentDistrict === 'all' ? currentCity : `${currentCity} · ${currentDistrict}`);
+        }
+        if (selectedDay !== 'all') {
+          const dayObj = WEEKDAYS.find(d => d.key === selectedDay);
+          if (dayObj) parts.push(`${dayObj.full}有營業`);
+        }
+        const prefix = parts.length > 0 ? `${parts.join(' · ')} · ` : '';
+        resultText.textContent = `${prefix}符合條件：${filtered.length} 家`;
       }
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
         noResults.classList.remove('hidden');
+        lucide.createIcons();
         return;
       }
 
@@ -385,7 +684,7 @@
           : `<span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-200 text-slate-700">社群推薦</span>`;
 
         const locationTag = (item.city && item.city !== '其他')
-          ? `${item.city} · ${item.district || ''}`
+          ? (item.district && item.district !== '其他' ? `${item.city} · ${item.district}` : item.city)
           : '未標明地區';
 
         const dishesHtml = (item.recommended_dishes && item.recommended_dishes.length > 0)
@@ -418,14 +717,20 @@
               </h2>
 
               <!-- Address -->
-              <p class="text-xs text-slate-500 mt-1 flex items-start space-x-1">
-                <i data-lucide="navigation" class="w-3 h-3 text-slate-400 mt-0.5 shrink-0"></i>
+              <p class="text-xs text-slate-500 mt-1.5 flex items-start space-x-1.5">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0"></i>
                 <span class="line-clamp-2">${item.address || '地址未詳述'}</span>
               </p>
 
+              <!-- Opening Hours -->
+              <div class="mt-2 flex items-start space-x-1.5 text-xs text-slate-600">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0"></i>
+                <span>${item.opening_hours || '未註明（請點選地圖查看最新營業時間）'}</span>
+              </div>
+
               <!-- Price -->
-              <div class="mt-3 flex items-center space-x-1.5 text-xs font-medium text-slate-600">
-                <i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-400"></i>
+              <div class="mt-2 flex items-center space-x-1.5 text-xs font-medium text-slate-600">
+                <i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
                 <span>${item.price_range || '未註明（依現場菜單為準）'}</span>
               </div>
 
@@ -495,7 +800,7 @@
     });
 
     function setSearch(dishName) {
-      const cleanDish = dishName.replace(/\s*\(\$\d+\)/, '');
+      const cleanDish = dishName.replace(/\s*\([^)]*\$[^)]*\)/, '');
       searchInput.value = cleanDish;
       searchQuery = cleanDish;
       clearBtn.classList.remove('hidden');
@@ -507,13 +812,17 @@
       searchInput.value = '';
       searchQuery = '';
       clearBtn.classList.add('hidden');
-      currentRegion = 'all';
+      currentCity = 'all';
+      currentDistrict = 'all';
+      selectedDay = 'all';
+      initWeekdayFilter();
       initFilterTabs();
       renderCards();
     }
 
     // 初始載入
     document.addEventListener('DOMContentLoaded', () => {
+      initWeekdayFilter();
       initFilterTabs();
       renderCards();
       lucide.createIcons();

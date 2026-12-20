@@ -10,6 +10,8 @@ load_dotenv(BASE_DIR / ".env")
 
 # API 金鑰
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+# 選配：若填入 Google Places API (New) 金鑰，可於貼文缺少地址/營業時間時自動從 Google 地圖補全
+GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "")
 
 # 資料路徑
 DATA_DIR = BASE_DIR / "data"

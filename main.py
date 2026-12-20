@@ -27,16 +27,18 @@ def collect_multiline_input() -> str:
         
     return "\n".join(lines).strip()
 
-def process_post(post_url: str, raw_content: str, overwrite: bool = True):
+def process_post(post_url: str, raw_content: str, overwrite: bool = True, image_path: str = None):
     """處理單篇貼文萃取、儲存與 HTML 更新的完整管線"""
     print("\n" + "=" * 50)
     print("🚀 開始處理貼文資訊...")
     print(f"🔗 來源連結：{post_url}")
+    if image_path:
+        print(f"🖼️ 附帶截圖：{image_path}")
     
     # 1. LLM 結構化萃取
     print("🤖 正在透過 AI 結構化萃取美食資訊...")
     try:
-        extracted = extract_restaurant_info(post_url, raw_content)
+        extracted = extract_restaurant_info(post_url, raw_content, image_path=image_path)
     except Exception as e:
         print(f"❌ 萃取失敗：{e}")
         return False
@@ -45,6 +47,7 @@ def process_post(post_url: str, raw_content: str, overwrite: bool = True):
     print(f"  • 店名：{extracted.get('name')}")
     print(f"  • 地區：{extracted.get('city')} {extracted.get('district')}")
     print(f"  • 地址：{extracted.get('address')}")
+    print(f"  • 營業時間：{extracted.get('opening_hours')}")
     print(f"  • 推薦品項：{', '.join(extracted.get('recommended_dishes', []))}")
     print(f"  • 價位：{extracted.get('price_range')}")
     print(f"  • 心得備註：{extracted.get('notes')}")
@@ -96,12 +99,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="美食推薦整合器 CLI")
     parser.add_argument("--url", help="貼文來源網址")
     parser.add_argument("--file", help="存放貼文內文的純文字檔路徑")
+    parser.add_argument("--image", help="（選配）貼文中的地圖或菜單截圖路徑")
     
     args = parser.parse_args()
     
     if args.url and args.file:
         with open(args.file, "r", encoding="utf-8") as f:
             content = f.read()
-        process_post(args.url, content)
+        process_post(args.url, content, image_path=args.image)
     else:
         interactive_cli()

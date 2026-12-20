@@ -62,19 +62,24 @@ def save_restaurant(
     新增或更新一筆餐廳資料，並回傳儲存的完整物件
     """
     restaurants = load_restaurants()
+    normalized_url = clean_post_url(post_url)
     
     # 檢查是否已存在相同 post_url
-    existing_idx = next((i for i, r in enumerate(restaurants) if r.get("post_url") == post_url), None)
+    existing_idx = next(
+        (i for i, r in enumerate(restaurants) if clean_post_url(r.get("post_url", "")) == normalized_url),
+        None
+    )
     
     now_str = datetime.now().astimezone().isoformat(timespec="seconds")
     
     name = extracted_data.get("name", "未命名餐廳").strip()
     address = extracted_data.get("address", "貼文未提及，建議搜尋店名確認").strip()
-    city = extracted_data.get("city", "其他").strip()
+    opening_hours = extracted_data.get("opening_hours", "未註明（請點選地圖查看最新營業時間）").strip()
+    city = normalize_city_name(extracted_data.get("city", "其他"))
     district = extracted_data.get("district", "其他").strip()
     
-    # 計算 Google Maps 連結
-    maps_url = generate_google_maps_url(name, address)
+    # 計算 Google Maps 連結（若有 Places API 回傳精準連結則優先使用）
+    maps_url = extracted_data.get("google_maps_url") or generate_google_maps_url(name, address)
     
     restaurant_record = {
         "id": f"rest_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
@@ -82,10 +87,11 @@ def save_restaurant(
         "city": city,
         "district": district,
         "address": address,
+        "opening_hours": opening_hours,
         "recommended_dishes": extracted_data.get("recommended_dishes", []),
         "price_range": extracted_data.get("price_range", "未註明（依現場菜單為準）"),
-        "post_url": post_url,
-        "source_platform": determine_platform(post_url),
+        "post_url": normalized_url,
+        "source_platform": determine_platform(normalized_url),
         "google_maps_url": maps_url,
         "raw_content": raw_content,
         "notes": extracted_data.get("notes", ""),
