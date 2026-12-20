@@ -55,12 +55,3 @@ GEMINI_API_KEY=your_gemini_api_key_here
 python main.py
 ```
 依提示貼入 Instagram 或 Threads 的貼文網址與複製內文，系統將自動解析、存入 `data/restaurants.json`，並更新產出 `index.html`。
-
----
-
-## 🌐 如何透過 GitHub Pages 發布線上網站
-
-1. 將本專案推送到您的 GitHub Repository。
-2. 進入 Repository 頁面的 **Settings** > **Pages**。
-3. 在 **Build and deployment** 下方的 **Branch** 選擇 `main`，資料夾選擇 `/ (root)`，點擊 **Save**。
-4. 等待 1~2 分鐘，即可獲得您專屬的公開網站網址（例如 `https://your-name.github.io/your-repo/`），在手機上隨開隨用！
